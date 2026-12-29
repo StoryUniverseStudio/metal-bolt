@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "metal-bolt",
+  "title": "Metal bolt",
+  "description": "One adjustable machine bolt for Blender, with real threads, five head choices, and an optional nut and washers.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/metal-bolt",
+  "tags": [
+    "bolt",
+    "fastener",
+    "hardware",
+    "machine",
+    "metal",
+    "modern",
+    "nut",
+    "screw",
+    "steel"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
