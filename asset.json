@@ -1,26 +1,194 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "metal-bolt",
   "title": "Metal bolt",
   "description": "One adjustable machine bolt for Blender, with real threads, five head choices, and an optional nut and washers.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/metal-bolt",
-  "tags": [
-    "bolt",
-    "fastener",
-    "hardware",
-    "machine",
-    "metal",
-    "modern",
-    "nut",
-    "screw",
-    "steel"
-  ],
+  "tags": ["bolt", "fastener", "hardware", "machine", "metal", "modern", "nut", "screw", "steel"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "hex-bolt-m8", "name": "Hex bolt M8", "offer": {"kind": "node_group", "name": "Metal bolt"}, "settings": {"Seed": 1}},
+    {
+      "id": "hex-bolt-m8-with-nut",
+      "name": "Hex bolt M8 with nut",
+      "offer": {"kind": "node_group", "name": "Metal bolt"},
+      "settings": {"Seed": 2, "Length": 0.045, "Grip": 0.028, "Nut": true, "Washer under head": true, "Washer under nut": true}
+    },
+    {
+      "id": "hex-bolt-m12",
+      "name": "Hex bolt M12",
+      "offer": {"kind": "node_group", "name": "Metal bolt"},
+      "settings": {
+        "Seed": 3,
+        "Length": 0.08,
+        "Shaft width": 0.012,
+        "Thread length": 0.036,
+        "Thread spacing": 0.00175,
+        "Head size": 0.019,
+        "Head height": 0.0075
+      }
+    },
+    {
+      "id": "socket-cap-bolt-m8",
+      "name": "Socket cap bolt M8",
+      "offer": {"kind": "node_group", "name": "Metal bolt"},
+      "settings": {"Seed": 4, "Head": "Socket cap", "Head height": 0.008, "Key size": 0.006, "Key depth": 0.004, "Length": 0.03}
+    },
+    {
+      "id": "button-bolt-m6",
+      "name": "Button bolt M6",
+      "offer": {"kind": "node_group", "name": "Metal bolt"},
+      "settings": {
+        "Seed": 5,
+        "Head": "Button",
+        "Length": 0.02,
+        "Shaft width": 0.006,
+        "Thread length": 0.02,
+        "Thread spacing": 0.001,
+        "Head size": 0.0105,
+        "Head height": 0.0033,
+        "Key size": 0.004,
+        "Key depth": 0.002
+      }
+    },
+    {
+      "id": "domed-bolt-m6",
+      "name": "Domed bolt M6",
+      "offer": {"kind": "node_group", "name": "Metal bolt"},
+      "settings": {
+        "Seed": 6,
+        "Head": "Domed",
+        "Length": 0.035,
+        "Shaft width": 0.006,
+        "Thread length": 0.018,
+        "Thread spacing": 0.001,
+        "Head size": 0.0165,
+        "Head height": 0.0033
+      }
+    },
+    {
+      "id": "threaded-rod-m8",
+      "name": "Threaded rod M8",
+      "offer": {"kind": "node_group", "name": "Metal bolt"},
+      "settings": {"Seed": 7, "Head": "None", "Length": 0.1, "Thread length": 0.1}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Metal bolt",
+        "kind": "node_group",
+        "file": "Metal bolt.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {
+            "name": "Length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.04,
+            "min": 0.002,
+            "max": 1.0,
+            "description": "From under the head to the tip"
+          },
+          {
+            "name": "Shaft width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.008,
+            "min": 0.0015,
+            "max": 0.1,
+            "description": "Measured over the thread"
+          },
+          {
+            "name": "Thread length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.022,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "From the tip. The rest of the shaft is smooth"
+          },
+          {
+            "name": "Thread spacing",
+            "type": "number",
+            "unit": "m",
+            "default": 0.00125,
+            "min": 0.0002,
+            "max": 0.02,
+            "description": "From one ridge to the next"
+          },
+          {"name": "Head", "type": "choice", "default": "Hex", "choices": ["Hex", "Socket cap", "Button", "Domed", "None"]},
+          {
+            "name": "Head size",
+            "type": "number",
+            "unit": "m",
+            "default": 0.013,
+            "min": 0.002,
+            "max": 0.3,
+            "description": "Across the flats of a hex head, or across a round one"
+          },
+          {"name": "Head height", "type": "number", "unit": "m", "default": 0.0053, "min": 0.0005, "max": 0.2},
+          {
+            "name": "Key size",
+            "type": "number",
+            "unit": "m",
+            "default": 0.006,
+            "min": 0.0005,
+            "max": 0.1,
+            "description": "The six-sided hole in Socket cap and Button heads"
+          },
+          {"name": "Key depth", "type": "number", "unit": "m", "default": 0.003, "min": 0.0, "max": 0.1},
+          {
+            "name": "Grip",
+            "type": "number",
+            "unit": "m",
+            "default": 0.025,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How thick the things it holds are. The nut goes on the far side"
+          },
+          {"name": "Washer under head", "type": "boolean", "default": false},
+          {"name": "Washer under nut", "type": "boolean", "default": false},
+          {"name": "Washer size", "type": "number", "unit": "m", "default": 0.016, "min": 0.002, "max": 0.3},
+          {"name": "Washer thickness", "type": "number", "unit": "m", "default": 0.0016, "min": 0.0002, "max": 0.02},
+          {"name": "Nut", "type": "boolean", "default": false},
+          {"name": "Nut size", "type": "number", "unit": "m", "default": 0.013, "min": 0.002, "max": 0.3, "description": "Across the flats"},
+          {"name": "Nut height", "type": "number", "unit": "m", "default": 0.0065, "min": 0.0005, "max": 0.2},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {
+            "name": "Edge wear",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Rubbed corners and edges"
+          },
+          {
+            "name": "Turn",
+            "type": "number",
+            "unit": "rad",
+            "default": 0.0,
+            "min": -100.0,
+            "max": 100.0,
+            "description": "Turns the bolt, but not the nut"
+          }
+        ],
+        "slots": ["Metal"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Metal bolt", "kind": "object", "file": "Metal bolt.blend"}
+    ]
   }
 }
